@@ -1,0 +1,23 @@
+{
+  "name": "trustgate402",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZK-Verified Accountability, ERC-8004/CIS-8004 Agent Cards, and x402 Payment Middleware for MCP & A2A Agents on Concordium",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/web\"",
+    "build": "npm run build --workspace=packages/core && npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "test": "npm run test --workspace=packages/core && npm run test --workspace=apps/api",
+    "typecheck": "npm run typecheck --workspace=packages/core && npm run typecheck --workspace=apps/api && npm run typecheck --workspace=apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "google-antigravity": "file:../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy"
+  }
+}

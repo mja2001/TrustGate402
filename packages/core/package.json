@@ -1,0 +1,27 @@
+{
+  "name": "@trustgate402/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/trustGate.test.js"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@x402/concordium": "^2.32.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
